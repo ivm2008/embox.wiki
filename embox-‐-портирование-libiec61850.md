@@ -8,10 +8,10 @@ LIB_INCLUDE_DIRS += $(SRC_DIR)/compat/linux/include
 LIB_INCLUDE_DIRS += $(SRC_DIR)/include
 ```
 4. Запускаем сборку и строим patch файлов библиотеки в которых не те пути в #include, другое обозначение констант  или неопределенные вызовы функций (временно просто комментируем). Что не нашлось:
-функция **tcdrain** ( hal/serial/linux/serial_port_linux.c ) - функция ожидания конца передачи при записи в UART.
-константа **DT_DIR** ( hal/filesystem/linux/file_provider_linux.c ) - определяет что этот элемент файловой системы является директорией
-константы **SIOCGIFINDEX** и **SIOCGIFHWADDR** ( hal/ethernet/linux/ethernet_linux.c )  - используются в функция сокетов ethernet. Одну нашлась в интернете: **#define SIOCGIFINDEX _IOWR('i', 32, struct ifreq)**, только не уверен что правильная..
-функция **timegm** ( src/common/conversions.c ), пришлось все закомментировать, оставив только local time.
+* функция **tcdrain** ( hal/serial/linux/serial_port_linux.c ) - функция ожидания конца передачи при записи в UART.
+* константа **DT_DIR** ( hal/filesystem/linux/file_provider_linux.c ) - определяет что этот элемент файловой системы является директорией
+* константы **SIOCGIFINDEX** и **SIOCGIFHWADDR** ( hal/ethernet/linux/ethernet_linux.c )  - используются в функция сокетов ethernet. Одну нашлась в интернете: **#define SIOCGIFINDEX _IOWR('i', 32, struct ifreq)**, только не уверен что правильная..
+* функция **timegm** ( src/common/conversions.c ), пришлось все закомментировать, оставив только local time.
 В итоге все собралось и запускается в qemu.
 
 Для тестирования работы библиотеки создаем проект с приложением из примеров библиотеки. Для простоты выбрал server_example_basic_io.  По аналогии с другими проектами в embox/project создаем папки:

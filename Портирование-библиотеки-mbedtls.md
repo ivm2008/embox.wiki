@@ -6,7 +6,7 @@
 `CFLAGS += "-I$PWD/configs -DMBEDTLS_CONFIG_FILE='<foo.h>'"`
 
 Первый вариант проще. Достаточно в embox/third_party/lib/mbedtls добавить папку config, помеcтить туда конфигурационные файлы и передавать в mods.conf имя текущей конфигурации как имя файла. Любой разработчик сделает это без усилий, если в его проекте ему нужна особая конфигурация mbedtls. Итак:
-1. В определение модуля mbedtls добавляем `option string tls_config="config"` , где config соответствует дефолтному файлу конфигурации mbedtls config.h
+1. В определение модуля mbedtls добавляем `option string tls_config="config"` , где config соответствует дефолтному файлу конфигурации config.h
 2. В Makefile библиотеки добавляем определение этой опции:
 
 ```

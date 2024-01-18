@@ -66,7 +66,22 @@ umount /mnt
 * fixup.dat
 * config.txt
 
-В config.txt добавляем строку **enable_uart=1** и **kernel=u-boot-nodtb.bin**. Собираем u-boot c rpi_2_defconfig и копируем на карточку файл u-boot-nodtb.bin.
+1. В config.txt добавляем строку **enable_uart=1** и **kernel=u-boot-nodtb.bin**. 
+2. Собираем u-boot c rpi_2_defconfig и копируем на карточку файл u-boot-nodtb.bin.
+3. Собираем embox и копируем на карточку embox.bin
+4. Для автозагрузки embox создаем файл boot.cmd:
+
+```
+load mmc 0:1 0x8000 embox.bin
+go 0x8000
+```
+выполняем команду
+```
+ mkimage -C none -A arm -T script -d boot.cmd boot.scr
+```
+копируем файл boot.scr на карточку. И, voilà, embox стартует... но пока не до конца :((
+
+
 
 
 
